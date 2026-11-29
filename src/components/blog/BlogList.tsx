@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { motion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { Link } from 'react-router-dom';
 import { SectionHeading } from '../ui/SectionHeading';
 import { getAllPosts, getAllTags } from '../../utils/blog';
@@ -27,7 +27,7 @@ export const BlogList: React.FC = () => {
   };
 
   return (
-    <motion.section
+    <m.section
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
@@ -69,7 +69,7 @@ export const BlogList: React.FC = () => {
 
       <div className="blog-grid">
         {filteredPosts.map((post) => (
-          <motion.article key={post.slug} whileHover={{ y: -5 }} className="blog-card">
+          <m.article key={post.slug} whileHover={{ y: -5 }} className="blog-card">
             <Link to={`/blog/${post.slug}`} className="blog-card-link">
               {post.image && <img src={post.image} alt="" className="blog-card-image" />}
               <div className="blog-card-body">
@@ -87,7 +87,7 @@ export const BlogList: React.FC = () => {
                 )}
               </div>
             </Link>
-          </motion.article>
+          </m.article>
         ))}
       </div>
 
@@ -121,6 +121,6 @@ export const BlogList: React.FC = () => {
         .blog-empty button { margin-top: 14px; border: 0; background: transparent; color: var(--color-accent-2); cursor: pointer; }
         @media (max-width: 650px) { .blog-grid { grid-template-columns: 1fr; } }
       `}</style>
-    </motion.section>
+    </m.section>
   );
 };

@@ -2,7 +2,8 @@ import { imageAssets } from '../../data/imageAssets';
 import React, { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
 import { useLanguage } from '../../context/LanguageContext';
 import './ChatWidget.css';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
@@ -75,7 +76,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({ hidden = false, forceOpe
     <>
       <AnimatePresence>
         {!shouldHideTrigger && !isOpen && (
-          <motion.button
+          <m.button
             key="chat-trigger"
             className="chat-widget-trigger"
             onClick={handleOpen}
@@ -98,14 +99,14 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({ hidden = false, forceOpe
                 (e.target as HTMLImageElement).src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2364ffda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
               }}
             />
-          </motion.button>
+          </m.button>
         )}
       </AnimatePresence>
 
       {typeof document !== 'undefined' && createPortal(
         <AnimatePresence>
           {isOpen && (
-            <motion.div
+            <m.div
               key="chat-window"
               initial={{ opacity: 0, y: 20, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -115,7 +116,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({ hidden = false, forceOpe
               <ErrorBoundary><Suspense fallback={null}>
                 <ChatWindow onClose={handleClose} />
               </Suspense></ErrorBoundary>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>,
         document.body

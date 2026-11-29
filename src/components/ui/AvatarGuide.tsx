@@ -1,13 +1,17 @@
 import { imageAssets } from '../../data/imageAssets';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
 import { useTour } from '../../hooks/useTour';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTypewriter } from '../../hooks/useTypewriter';
-import { MetalFx } from './metal-fx';
 import './AvatarGuide.css';
+
+const LazyMetalFx = lazy(() =>
+  import('./metal-fx').then((m) => ({ default: m.MetalFx }))
+);
 
 interface AvatarGuideProps {
   /** Called when the user presses "Chat" on the first tour step */
@@ -21,11 +25,30 @@ export const AvatarGuide: React.FC<AvatarGuideProps> = ({ onOpenChat }) => {
   useEffect(() => {
     if (!popoverWrapper) return;
     // Driver measures before React mounts its portal. Refresh after layout,
-    // including text growth and responsive changes.
-    const observer = new ResizeObserver(() => window.dispatchEvent(new Event('resize')));
+    // coalesced via rAF and guarded by size delta to prevent resize loops.
+    let rafId = 0;
+    let lastWidth = 0;
+    let lastHeight = 0;
+    const observer = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect;
+      if (!rect) return;
+      const w = Math.round(rect.width);
+      const h = Math.round(rect.height);
+      if (Math.abs(w - lastWidth) < 2 && Math.abs(h - lastHeight) < 2) return;
+      lastWidth = w;
+      lastHeight = h;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        window.dispatchEvent(new Event('resize'));
+      });
+    });
     const content = popoverWrapper.querySelector('.avatar-dialog-container');
     if (content) observer.observe(content);
-    return () => observer.disconnect();
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, [popoverWrapper, isActive]);
   const [isScrolled, setIsScrolled] = useState(false);
   const secondaryActionRef = useRef<HTMLButtonElement>(null);
@@ -96,12 +119,22 @@ export const AvatarGuide: React.FC<AvatarGuideProps> = ({ onOpenChat }) => {
           onClick: handleNextClick,
         };
 
+  const primaryButton = (
+    <button
+      type="button"
+      onClick={primaryAction.onClick}
+      className="avatar-dialog-next-btn avatar-dialog-next-btn--primary"
+    >
+      {primaryAction.label}
+    </button>
+  );
+
   return (
     <>
       {startError && <p role="status">{lang === 'en' ? 'The tour could not start. Please try again.' : 'No se pudo iniciar el recorrido. Inténtalo de nuevo.'}</p>}
       <AnimatePresence>
         {shouldShowTrigger && (
-          <motion.button
+          <m.button
             type="button"
             key="start-btn"
             className="avatar-guide-trigger"
@@ -113,7 +146,7 @@ export const AvatarGuide: React.FC<AvatarGuideProps> = ({ onOpenChat }) => {
               scale: 1,
               opacity: 1,
               y: 0,
-              transition: { type: 'spring', stiffness: 300, damping: 24, delay: 0.75 },
+              transition: { type: 'spring', stiffness: 300, damping: 24, delay: 0.35 },
             }}
             exit={{
               scale: 0,
@@ -139,14 +172,14 @@ export const AvatarGuide: React.FC<AvatarGuideProps> = ({ onOpenChat }) => {
             <div className="avatar-guide-trigger-text">
               {lang === 'en' ? 'Can I guide you?' : '¿Te puedo guiar?'}
             </div>
-          </motion.button>
+          </m.button>
         )}
       </AnimatePresence>
 
       {popoverWrapper && createPortal(
         <AnimatePresence>
           {isActive && currentStep && (
-            <motion.div 
+            <m.div 
               key="dialog-box"
               className="avatar-dialog-wrapper"
               initial={{ y: 150, opacity: 0 }}
@@ -195,28 +228,24 @@ export const AvatarGuide: React.FC<AvatarGuideProps> = ({ onOpenChat }) => {
                     >
                       <span>{secondaryAction.label}</span>
                     </button>
-                    <MetalFx
-                      theme="dark"
-                      variant="button"
-                      preset="silver"
-                      strength={0.42}
-                      normalizeHostStyles={false}
-                      reflectionTargets={reflectionTargets}
-                      disableGlow
-                      className="avatar-dialog-metal-action"
-                    >
-                      <button
-                        type="button"
-                        onClick={primaryAction.onClick}
-                        className="avatar-dialog-next-btn avatar-dialog-next-btn--primary"
+                    <Suspense fallback={primaryButton}>
+                      <LazyMetalFx
+                        theme="dark"
+                        variant="button"
+                        preset="silver"
+                        strength={0.42}
+                        normalizeHostStyles={false}
+                        reflectionTargets={reflectionTargets}
+                        disableGlow
+                        className="avatar-dialog-metal-action"
                       >
-                        {primaryAction.label}
-                      </button>
-                    </MetalFx>
+                        {primaryButton}
+                      </LazyMetalFx>
+                    </Suspense>
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>,
         popoverWrapper as Element

@@ -76,7 +76,14 @@ export function setUserReducedEffects(reduced: boolean) {
   }
 }
 
+const prefersDesktopPointer = () =>
+  typeof window.matchMedia !== 'function' ||
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
 function supportsGraphics(): boolean {
+  // Touch / coarse-pointer devices never run WebGL shaders (MetalFx uses CSS fallback).
+  // Skipping the throwaway WebGL context probe avoids a 100-200ms main-thread GPU init spike on mobile.
+  if (!prefersDesktopPointer()) return true;
   let gl: WebGLRenderingContext | null = null;
   try {
     const canvas = document.createElement('canvas');
@@ -127,7 +134,7 @@ export function startEffectsPolicy() {
   document.addEventListener('visibilitychange', update);
   try { publish({ userReduced: localStorage.getItem('portfolio-reduced-effects') === 'true' }); } catch { /* Optional persistence. */ }
   // Content and controls render before optional graphics initialize.
-  const admissionTimer = window.setTimeout(update, 250);
+  const admissionTimer = window.setTimeout(update, prefersDesktopPointer() ? 250 : 900);
 
   return () => {
     disposed = true;

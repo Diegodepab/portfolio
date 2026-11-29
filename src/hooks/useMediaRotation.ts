@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useReducedMotion } from 'motion/react';
+import { useVisualEffects } from '../performance/useVisualEffects';
 
 export const useMediaRotation = (
   itemCount: number,
@@ -10,7 +10,7 @@ export const useMediaRotation = (
 ) => {
   const [activeIndex, setActiveIndexState] = useState(initialIndex);
   const [scheduleRevision, setScheduleRevision] = useState(0);
-  const shouldReduceMotion = useReducedMotion();
+  const { reducedMotion: shouldReduceMotion } = useVisualEffects();
 
   const setActiveIndex = useCallback((index: number) => {
     setActiveIndexState(index);

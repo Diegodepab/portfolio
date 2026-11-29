@@ -25,14 +25,24 @@ export function observeEffectVisibility(element: Element, listener: (visible: bo
 
 export function useEffectVisibility(ref: RefObject<Element | null>) {
   const [intersects, setIntersects] = useState(false);
-  const { quality, pageVisible } = useVisualEffects();
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
     return observeEffectVisibility(element, setIntersects);
   }, [ref]);
-  const visible = intersects && pageVisible;
-  const active = visible && quality === 'full';
+
+  // Subscribe with primitive selectors so offscreen elements (intersects === false)
+  // never re-render when effectsStore flips quality or visibility.
+  const visible = useSyncExternalStore(
+    subscribeEffects,
+    () => intersects && getEffectsSnapshot().pageVisible,
+    () => false,
+  );
+  const active = useSyncExternalStore(
+    subscribeEffects,
+    () => intersects && getEffectsSnapshot().pageVisible && getEffectsSnapshot().quality === 'full',
+    () => false,
+  );
   useEffect(() => active ? registerActiveEffect() : undefined, [active]);
   return { visible, active };
 }

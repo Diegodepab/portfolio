@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'motion/react';
+import * as m from 'motion/react-m';
 import ReactMarkdown from 'react-markdown';
 import { getPostBySlug, getRelatedPosts, slugifyHeading } from '../../utils/blog';
 import { useLanguage } from '../../context/LanguageContext';
@@ -47,7 +47,7 @@ export const BlogPost: React.FC = () => {
   };
 
   return (
-    <motion.article
+    <m.article
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
@@ -171,6 +171,6 @@ export const BlogPost: React.FC = () => {
         .related-posts small { color: var(--color-text-muted); }
         @media (max-width: 800px) { .blog-post-layout { grid-template-columns: 1fr; gap: 36px; } .blog-post-sidebar { position: static; grid-row: 1; } .related-posts > div { grid-template-columns: 1fr; } }
       `}</style>
-    </motion.article>
+    </m.article>
   );
 };
