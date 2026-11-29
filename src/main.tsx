@@ -19,11 +19,42 @@ async function bootstrap() {
         const mod = await import('./components/pages/HomePage');
         routeOverrides.HomePage = mod.HomePage;
       } else if (currentPath === '/projects') {
-        const mod = await import('./components/pages/ProjectsPage');
+        const [mod, orbMod] = await Promise.all([
+          import('./components/pages/ProjectsPage'),
+          import('./components/ui/thinking-orbs/ThinkingOrb'),
+        ]);
         routeOverrides.ProjectsPage = mod.ProjectsPage;
+        routeOverrides.ThinkingOrb = orbMod.ThinkingOrb;
       } else if (currentPath.startsWith('/projects/')) {
-        const mod = await import('./components/pages/ProjectDetailPage');
-        routeOverrides.ProjectDetailPage = mod.ProjectDetailPage;
+        const projectId = currentPath.split('/')[2];
+        const detailPromise = import('./components/pages/ProjectDetailPage');
+        if (projectId === 'tfg-patient-monitoring') {
+          const [mod, iotMod] = await Promise.all([
+            detailPromise,
+            import('./components/projects/IoTArchitectureFlow'),
+          ]);
+          routeOverrides.ProjectDetailPage = () => (
+            <mod.ProjectDetailPage IoTViewer={iotMod.IoTArchitectureFlow} />
+          );
+        } else if (projectId === 'edaan-data-space') {
+          const [mod, dsMod] = await Promise.all([
+            detailPromise,
+            import('./components/projects/DataSpaceEcosystemViewer'),
+          ]);
+          routeOverrides.ProjectDetailPage = () => (
+            <mod.ProjectDetailPage DataSpaceViewer={dsMod.DataSpaceEcosystemViewer} />
+          );
+        } else if (projectId === 'titan-workflow' || projectId === 'alignx') {
+          const [mod, orbMod] = await Promise.all([
+            detailPromise,
+            import('./components/ui/thinking-orbs/ThinkingOrb'),
+          ]);
+          routeOverrides.ProjectDetailPage = mod.ProjectDetailPage;
+          routeOverrides.ThinkingOrb = orbMod.ThinkingOrb;
+        } else {
+          const mod = await detailPromise;
+          routeOverrides.ProjectDetailPage = mod.ProjectDetailPage;
+        }
       } else if (currentPath === '/blog') {
         const mod = await import('./components/blog/BlogList');
         routeOverrides.BlogList = mod.BlogList;

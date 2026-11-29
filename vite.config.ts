@@ -13,6 +13,24 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       react(),
+      {
+        name: 'dedupe-inlined-route-css',
+        apply: 'build',
+        renderChunk(code) {
+          if (!code.includes('vite:preloadError') || !code.includes('stylesheet')) {
+            return null
+          }
+          const target = 'for (let i = links.length - 1; i >= 0; i--)'
+          if (!code.includes(target)) return null
+          const replacement =
+            'if (isCss) { const routeCss = new URL(dep, window.location.href).pathname.slice(1); if (document.querySelector(`style[data-route-css="${routeCss}"]`)) return; }\n      ' +
+            target
+          return {
+            code: code.replace(target, replacement),
+            map: null,
+          }
+        },
+      },
       // Dev-only middleware: serve api/chat.ts as a local endpoint so
       // `npm run dev` works without `vercel dev`.
       {
@@ -103,16 +121,6 @@ export default defineConfig(({ mode }) => {
                 name: 'markdown-vendor',
                 test: /node_modules[\\/](react-markdown|unified|remark|rehype|micromark|mdast|hast|unist|vfile|property-information|space-separated-tokens|comma-separated-tokens|decode-named-character-reference|trim-lines|trough|bail|devlop|extend|inline-style-parser|is-plain-obj|style-to)/,
                 priority: 22,
-              },
-              {
-                name: 'ui-vendor',
-                test: /node_modules[\\/](motion|framer-motion|react-icons)[\\/]/,
-                priority: 15,
-              },
-              {
-                name: 'vendor',
-                test: /node_modules/,
-                priority: 10,
               },
             ],
           },

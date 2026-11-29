@@ -4,12 +4,14 @@ import { Helmet } from 'react-helmet-async';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Layout } from './components/layout/Layout';
 import { TourProvider } from './hooks/useTour';
-import { featuredProjects } from './data/projects';
+import { projectSummaries } from './data/projectsSummary';
 import { siteConfig } from './data/config';
 import { ensureAccessibleAccent, pokePalettes } from './utils/palettes';
 import type { Palette } from './utils/palettes';
 import './styles/global.css';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
+import { ThinkingOrbOverrideContext } from './context/ThinkingOrbContext';
+import type { ThinkingOrbProps } from './components/ui/thinking-orbs/types';
 
 const HomePage = lazy(() => import('./components/pages/HomePage').then((module) => ({ default: module.HomePage })));
 const ExperienceSection = lazy(() => import('./components/sections/Experience').then((module) => ({ default: module.Experience })));
@@ -29,6 +31,7 @@ export interface RouteOverrides {
   BlogPost?: React.ComponentType<any>;
   NotFoundPage?: React.ComponentType<any>;
   Experience?: React.ComponentType<any>;
+  ThinkingOrb?: React.ComponentType<ThinkingOrbProps>;
 }
 
 const FAVORITE_PALETTE_CHANCE = 0.4;
@@ -94,7 +97,7 @@ const ScrollHandler = () => {
 const SiteMetadata = () => {
   const { lang } = useLanguage();
   const { pathname } = useLocation();
-  const project = pathname.startsWith('/projects/') ? featuredProjects.find(project => project.id === pathname.split('/')[2]) : undefined;
+  const project = pathname.startsWith('/projects/') ? projectSummaries.find(project => project.id === pathname.split('/')[2]) : undefined;
   const title = project ? `${project.name[lang]} | ${siteConfig.name}` : pathname === '/projects' ? `${lang === 'es' ? 'Explorador de proyectos' : 'Project explorer'} | ${siteConfig.name}` : `${siteConfig.name} | ${siteConfig.title[lang]}`;
   const description = project?.description[lang] || siteConfig.description[lang];
   const canonicalUrl = `${siteConfig.url}${pathname}`;
@@ -126,8 +129,21 @@ function MainApp({ routeOverrides }: { routeOverrides?: RouteOverrides } = {}) {
   const [enhanced, setEnhanced] = useState(false);
   useEffect(() => {
     setCurrentPalette(getInitialPalette());
-    const timer = window.setTimeout(() => setEnhanced(true), 600);
-    return () => window.clearTimeout(timer);
+    let idleId: number | undefined;
+    const win = window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    const timer = window.setTimeout(() => {
+      if (typeof win.requestIdleCallback === 'function') {
+        idleId = win.requestIdleCallback(() => setEnhanced(true), { timeout: 600 });
+      } else {
+        setEnhanced(true);
+      }
+    }, 900);
+    return () => {
+      window.clearTimeout(timer);
+      if (idleId !== undefined && typeof win.cancelIdleCallback === 'function') {
+        win.cancelIdleCallback(idleId);
+      }
+    };
   }, []);
   const [chatForceOpen, setChatForceOpen] = useState(false);
 
@@ -211,7 +227,9 @@ function MainApp({ routeOverrides }: { routeOverrides?: RouteOverrides } = {}) {
 function App({ routeOverrides }: { routeOverrides?: RouteOverrides } = {}) {
   return (
     <LanguageProvider>
-      <MainApp routeOverrides={routeOverrides} />
+      <ThinkingOrbOverrideContext.Provider value={routeOverrides?.ThinkingOrb ?? null}>
+        <MainApp routeOverrides={routeOverrides} />
+      </ThinkingOrbOverrideContext.Provider>
     </LanguageProvider>
   );
 }

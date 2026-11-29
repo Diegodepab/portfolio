@@ -16,7 +16,12 @@ http.createServer(async (req, res) => {
     }
     let content = await readFile(path.join(root, name));
     const type = types[path.extname(name)] || 'application/octet-stream';
-    const headers = { 'Content-Type': type, 'Cache-Control': name === '/index.html' ? 'no-cache' : 'public, max-age=3600' };
+    const isHtml = name.endsWith('.html');
+    const isImmutableAsset = name.startsWith('/assets/');
+    const headers = {
+      'Content-Type': type,
+      'Cache-Control': isHtml ? 'no-cache' : isImmutableAsset ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
+    };
     if (/javascript|text\/|json|svg/.test(type) && req.headers['accept-encoding']?.includes('gzip')) {
       content = gzipSync(content);
       headers['Content-Encoding'] = 'gzip';
