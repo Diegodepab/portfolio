@@ -247,6 +247,7 @@
   font-family: var(--font-mono);
   font-size: .75rem;
   transition:
+    transform var(--duration-fast),
     background-color var(--duration-fast),
     box-shadow var(--duration-fast),
     opacity var(--duration-fast);
@@ -258,8 +259,13 @@
 }
 
 .contact-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
   background: color-mix(in srgb, var(--color-accent-1) 20%, #030504);
   box-shadow: 0 0 26px color-mix(in srgb, var(--color-accent-1) 16%, transparent);
+}
+
+.contact-submit:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .contact-submit:focus-visible {

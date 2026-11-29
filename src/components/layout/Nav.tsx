@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'motion/react';
 import { navLinks } from '../../data/config';
 import { useLanguage } from '../../context/LanguageContext';
 import { PokemonButton } from './SideElements';
@@ -44,16 +43,7 @@ export const Nav: React.FC<NavProps> = ({ pokemon, onPokemonChange }) => {
   }, [menuOpen]);
 
   return (
-    <motion.header
-      initial={false}
-      variants={{
-        visible: { y: 0, opacity: 1 },
-        hidden: { y: '-100%', opacity: 0 }
-      }}
-      animate={hidden ? "hidden" : "visible"}
-      transition={{ duration: 0.3, ease: 'easeInOut' }}
-      className="site-header"
-    >
+    <header className={`site-header${hidden ? ' site-header--hidden' : ''}`}>
       <div className="site-header-inner">
         <div className="site-logo">
           <Link to="/">DDP</Link>
@@ -74,23 +64,15 @@ export const Nav: React.FC<NavProps> = ({ pokemon, onPokemonChange }) => {
         </button>
         <ul className="nav-list" id="primary-navigation">
           {navLinks.map((link, i) => (
-            <motion.li 
-              key={link.name.en}
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-            >
+            <li key={link.name.en}>
               <Link to={link.url} className="nav-link" onClick={() => setMenuOpen(false)}>
                 <span className="nav-number">0{i + 1}.</span>
                 {link.name[lang]}
               </Link>
-            </motion.li>
+            </li>
           ))}
         </ul>
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: navLinks.length * 0.1 }}
+        <div
           className="language-picker"
           role="group"
           aria-label={lang === 'en' ? 'Choose language' : 'Elegir idioma'}
@@ -116,13 +98,8 @@ export const Nav: React.FC<NavProps> = ({ pokemon, onPokemonChange }) => {
               </button>
             );
           })}
-        </motion.div>
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: (navLinks.length + 1) * 0.1 }}
-          className="resume-button-container"
-        >
+        </div>
+        <div className="resume-button-container">
           <a
             href={
               lang === 'en'
@@ -158,19 +135,14 @@ export const Nav: React.FC<NavProps> = ({ pokemon, onPokemonChange }) => {
           >
             {lang === 'en' ? 'Resume' : 'Currículum'}
           </a>
-        </motion.div>
+        </div>
         {pokemon && onPokemonChange && (
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: (navLinks.length + 2) * 0.1 }}
-            className="nav-pokemon-trigger"
-          >
+          <div className="nav-pokemon-trigger">
             <PokemonButton pokemon={pokemon} onPokemonChange={onPokemonChange} compact />
-          </motion.div>
+          </div>
         )}
       </nav>
       </div>
-    </motion.header>
+    </header>
   );
 };

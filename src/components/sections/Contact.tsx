@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { motion } from 'motion/react';
 import { FiAlertCircle, FiArrowUpRight, FiCheckCircle, FiSend } from 'react-icons/fi';
 import { useLanguage } from '../../context/LanguageContext';
 import { siteConfig, socialLinks } from '../../data/config';
@@ -70,14 +69,7 @@ export const Contact = () => {
   };
 
   return (
-    <motion.section
-      id="contact"
-      className="contact-section"
-      initial={false}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.5 }}
-    >
+    <section id="contact" className="contact-section">
       <AntsCursor color="var(--color-accent-1)" numberOfAnts={20} speed={1.1} sizeMultiplier={0.5} opacity={0.3} zIndex="-1" />
       <SectionHeading title={lang === 'en' ? "Let's talk" : 'Contacto'} />
 
@@ -186,22 +178,20 @@ export const Contact = () => {
               {status === 'error' && <><FiAlertCircle aria-hidden="true" /> {lang === 'en' ? 'It could not be sent. Please try again.' : 'No se pudo enviar. Inténtalo de nuevo.'}</>}
             </p>
             <MetalFx theme="dark" variant="button" preset="silver" strength={0.8} normalizeHostStyles={false}>
-              <motion.button
+              <button
                 type="submit"
                 className="contact-submit"
                 disabled={status === 'submitting'}
-                whileHover={status === 'submitting' ? undefined : { y: -2 }}
-                whileTap={status === 'submitting' ? undefined : { scale: 0.98 }}
               >
                 <span>{status === 'submitting'
                   ? (lang === 'en' ? 'Sending…' : 'Enviando…')
                   : (lang === 'en' ? 'Send message' : 'Enviar mensaje')}</span>
                 <FiSend aria-hidden="true" />
-              </motion.button>
+              </button>
             </MetalFx>
           </div>
         </form>
       </div>
-    </motion.section>
+    </section>
   );
 };

@@ -1,6 +1,5 @@
 import { imageAssets } from '../../data/imageAssets';
 import React from 'react';
-import { motion } from 'motion/react';
 import { SectionHeading } from '../ui/SectionHeading';
 import { skills } from '../../data/skills';
 import { languages } from '../../data/education';
@@ -15,14 +14,7 @@ const portraitAsset = imageAssets['/images/portraits/diego-carnet.webp'];
 export const About: React.FC = () => {
   const { lang } = useLanguage();
   return (
-    <motion.section
-      id="about"
-      initial={false}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.5 }}
-      className="about-section"
-    >
+    <section id="about" className="about-section">
       <AntsCursor color="var(--color-accent-1)" numberOfAnts={20} speed={1.1} sizeMultiplier={0.5} opacity={0.3} zIndex="-1" />
       <SectionHeading title={lang === 'en' ? "About Me" : "Sobre mí"} />
 
@@ -116,6 +108,6 @@ export const About: React.FC = () => {
 
       <EducationCard />
 
-    </motion.section>
+    </section>
   );
 };

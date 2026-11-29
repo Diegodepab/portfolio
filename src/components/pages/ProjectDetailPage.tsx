@@ -1,6 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { lazy, Suspense, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { motion } from 'motion/react';
 import ReactMarkdown from 'react-markdown';
 import {
   FiAlertCircle,
@@ -23,13 +22,24 @@ import { featuredProjects } from '../../data/projects';
 import { useLanguage } from '../../context/LanguageContext';
 import { ProjectVisual } from '../projects/ProjectVisual';
 import { ProjectRouteBackdrop } from '../ui/ambient/ProjectRouteBackdrop';
-import { IoTArchitectureFlow } from '../projects/IoTArchitectureFlow';
-import { DataSpaceEcosystemViewer } from '../projects/DataSpaceEcosystemViewer';
 import { CATEGORY_LABELS } from '../../utils/projects';
 import './ProjectDetailPage.css';
 import '../sections/Projects.css';
 
-export const ProjectDetailPage: React.FC = () => {
+const LazyIoTArchitectureFlow = lazy(() =>
+  import('../projects/IoTArchitectureFlow').then((m) => ({ default: m.IoTArchitectureFlow }))
+);
+
+const LazyDataSpaceEcosystemViewer = lazy(() =>
+  import('../projects/DataSpaceEcosystemViewer').then((m) => ({ default: m.DataSpaceEcosystemViewer }))
+);
+
+export interface ProjectDetailPageProps {
+  IoTViewer?: React.ComponentType;
+  DataSpaceViewer?: React.ComponentType;
+}
+
+export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ IoTViewer, DataSpaceViewer }) => {
   const { id } = useParams();
   const { lang } = useLanguage();
   const [activeMediaFilter, setActiveMediaFilter] = useState<string>('all');
@@ -71,7 +81,7 @@ export const ProjectDetailPage: React.FC = () => {
   };
 
   return (
-    <motion.main className="project-detail-page" initial={false} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
+    <main className="project-detail-page">
       <ProjectRouteBackdrop key={project.id} variant="technical" />
 
       <Link
@@ -159,12 +169,20 @@ export const ProjectDetailPage: React.FC = () => {
       {/* ARCHITECTURE DIAGRAM SECTION */}
       {project.architectureType === 'iot-telemetry' && (
         <section className="project-architecture-section">
-          <IoTArchitectureFlow />
+          {IoTViewer ? <IoTViewer /> : (
+            <Suspense fallback={<div style={{ minHeight: 420 }} aria-busy="true" />}>
+              <LazyIoTArchitectureFlow />
+            </Suspense>
+          )}
         </section>
       )}
       {(project.architectureType === 'metadata-pipeline' || (project.architectureType as string) === 'data-space' || project.id === 'edaan-data-space') && (
         <section className="project-architecture-section">
-          <DataSpaceEcosystemViewer />
+          {DataSpaceViewer ? <DataSpaceViewer /> : (
+            <Suspense fallback={<div style={{ minHeight: 480 }} aria-busy="true" />}>
+              <LazyDataSpaceEcosystemViewer />
+            </Suspense>
+          )}
         </section>
       )}
 
@@ -457,6 +475,6 @@ export const ProjectDetailPage: React.FC = () => {
           </div>
         </div>
       )}
-    </motion.main>
+    </main>
   );
 };

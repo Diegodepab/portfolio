@@ -1,11 +1,12 @@
 import { useEffectVisibility, useVisualEffects } from '../../performance/useVisualEffects';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
 import { Link } from 'react-router-dom';
 import { FiArrowRight, FiArrowUpRight, FiBox, FiCloud, FiCpu, FiDatabase, FiLayers, FiX } from 'react-icons/fi';
 import type { FocusEvent, KeyboardEvent } from 'react';
 import type { IconType } from 'react-icons';
-import type { JobExperience, LanguageCode, Project } from '../../types/portfolio';
+import type { JobExperience, LanguageCode, ProjectSummary } from '../../types/portfolio';
 import { ProjectVisual } from '../projects/ProjectVisual';
 import { useTour } from '../../hooks/useTour';
 
@@ -24,12 +25,12 @@ const VISUAL_KINDS: Record<string, 'kubernetes' | 'health' | 'extract' | 'ai' | 
 
 interface ExperienceProjectDockProps {
   job: JobExperience;
-  projects: Project[];
+  projects: ProjectSummary[];
   lang: LanguageCode;
 }
 
 interface ProjectBubbleProps {
-  project: Project;
+  project: ProjectSummary;
   index: number;
   companyProjectsUrl: string;
   lang: LanguageCode;
@@ -42,7 +43,7 @@ interface ProjectBubbleProps {
 
 const MAX_VISIBLE_PROJECTS = 3;
 
-const categoryIcons: Partial<Record<NonNullable<Project['category']>, IconType>> = {
+const categoryIcons: Partial<Record<NonNullable<ProjectSummary['category']>, IconType>> = {
   infrastructure: FiCloud,
   'data-science': FiDatabase,
   backend: FiCpu,
@@ -50,7 +51,7 @@ const categoryIcons: Partial<Record<NonNullable<Project['category']>, IconType>>
   'use-case': FiBox,
 };
 
-const ProjectMark = memo(({ project }: { project: Project }) => {
+const ProjectMark = memo(({ project }: { project: ProjectSummary }) => {
   const [imageFailed, setImageFailed] = useState(false);
   const FallbackIcon = categoryIcons[project.category ?? 'use-case'] ?? FiBox;
 
@@ -195,7 +196,7 @@ const ProjectBubble = memo(({
   const previewTitleId = `${previewId}-title`;
   const description = project.description[lang].trim()
     || (lang === 'en' ? 'Professional project linked to this role.' : 'Proyecto profesional vinculado a este puesto.');
-  const previewImage = project.media?.find(item => item.type === 'image');
+  const previewImage = project.previewImage;
   const { isActive: isTourActive } = useTour();
 
   const handleBlur = (event: FocusEvent<HTMLLIElement>) => {
@@ -204,13 +205,13 @@ const ProjectBubble = memo(({
   };
 
   return (
-    <motion.li
+    <m.li
       ref={bubbleRef}
       data-animation-active={animationActive}
       id={`project-dock-item-${project.id}`}
       className={`project-dock__item${active ? ' is-active' : ''}`}
       data-project-index={index}
-      initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
+      initial={false}
       animate={{ opacity: 1, scale: 1 }}
       exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.9 }}
       onMouseEnter={() => onPreview(project.id)}
@@ -234,7 +235,7 @@ const ProjectBubble = memo(({
 
       <AnimatePresence>
         {active && (
-          <motion.article
+          <m.article
             id={previewId}
             className="project-dock__preview"
             role="dialog"
@@ -265,10 +266,10 @@ const ProjectBubble = memo(({
                   ? <img src={previewImage.src} alt={previewImage.alt?.[lang] ?? project.name[lang]} width={640} height={360} loading="lazy" decoding="async" />
                   : <div><ProjectMark project={project} /><strong>{project.name[lang]}</strong></div>}
             </div>
-          </motion.article>
+          </m.article>
         )}
       </AnimatePresence>
-    </motion.li>
+    </m.li>
   );
 });
 

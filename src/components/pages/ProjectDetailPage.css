@@ -119,13 +119,18 @@
   background: color-mix(in srgb, var(--color-accent-1) 8%, transparent);
   color: var(--color-accent-1);
   font: 0.7rem var(--font-mono);
-  transition: transform 0.2s ease;
+  transition: transform 240ms var(--ease-out-expo), background-color 200ms ease, box-shadow 240ms ease;
 }
 
 .project-detail-actions a:hover {
   background: color-mix(in srgb, var(--color-accent-1) 18%, transparent);
   border-color: var(--color-accent-1);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--color-accent-1) 16%, transparent);
+}
+
+.project-detail-actions a:active {
+  transform: scale(0.97);
 }
 
 .project-detail-action-doc {
@@ -192,6 +197,11 @@
   position: relative;
   padding-left: 18px;
   border-left: 2px solid color-mix(in srgb, var(--color-accent-1) 40%, transparent);
+  transition: transform 280ms var(--ease-out-expo);
+}
+
+.project-stat-card:hover {
+  transform: translateY(-2px);
 }
 
 .project-stat-value {

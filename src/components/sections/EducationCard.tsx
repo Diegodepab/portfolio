@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
 import { Icon } from '../icons/Icon';
 import { useLanguage } from '../../context/LanguageContext';
 import { education, certificates } from '../../data/education';
@@ -67,7 +68,7 @@ const MediaViewer: React.FC<{ media: EducationMedia; lang: LanguageCode }> = ({ 
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -103,7 +104,7 @@ const MediaViewer: React.FC<{ media: EducationMedia; lang: LanguageCode }> = ({ 
                 />
               )}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
@@ -262,7 +263,7 @@ export const EducationCard: React.FC = () => {
       {/* Expandable content */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <m.div
             id="edu-card-panel"
             className="edu-card__content"
             initial={{ height: 0, opacity: 0 }}
@@ -327,7 +328,7 @@ export const EducationCard: React.FC = () => {
                 </div>
               )}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

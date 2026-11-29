@@ -1,9 +1,24 @@
-import React, { useRef } from 'react';
+import React, { lazy, Suspense, useContext, useRef } from 'react';
 import { useEffectVisibility } from '../../performance/useVisualEffects';
 import { FiShield, FiTool, FiCpu, FiCheckCircle, FiSearch, FiDatabase, FiLayers, FiGlobe } from 'react-icons/fi';
 import { Icon } from '../icons/Icon';
 import { useLanguage } from '../../context/LanguageContext';
-import { ThinkingOrb } from '../ui/thinking-orbs/ThinkingOrb';
+import { ThinkingOrbOverrideContext } from '../../context/ThinkingOrbContext';
+import type { ThinkingOrbProps } from '../ui/thinking-orbs/types';
+
+const LazyThinkingOrb = lazy(() =>
+  import('../ui/thinking-orbs/ThinkingOrb').then((m) => ({ default: m.ThinkingOrb }))
+);
+
+const ThinkingOrbSlot: React.FC<ThinkingOrbProps> = (props) => {
+  const Override = useContext(ThinkingOrbOverrideContext);
+  if (Override) return <Override {...props} />;
+  return (
+    <Suspense fallback={<span style={{ width: props.size ?? 64, height: props.size ?? 64, display: 'block', borderRadius: '50%' }} aria-hidden="true" />}>
+      <LazyThinkingOrb {...props} />
+    </Suspense>
+  );
+};
 
 export type ProjectVisualKind = 'kubernetes' | 'health' | 'ai' | 'extract' | 'titan' | 'alignx' | 'surgery' | 'smotts' | 'twins' | 'edaan' | 'circlescope' | 'satellite' | 'agrivision' | 'edgecardio' | 'replica' | 'generic';
 
@@ -166,7 +181,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind = 'generic', 
             </div>
             <div className="titan-chat-msg titan-chat-msg--agent">
               <div className="titan-agent-thinking">
-                <ThinkingOrb state="working" size={20} />
+                <ThinkingOrbSlot state="working" size={20} />
               </div>
               <div className="titan-agent-text">
                 {lang === 'en' ? 'Pipeline generated successfully.' : 'Flujo generado con éxito.'}
@@ -223,7 +238,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind = 'generic', 
             {/* Consensus bar with Orb */}
             <div className="alignx-consensus" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <div style={{ transform: 'scale(0.75)', transformOrigin: 'center' }}>
-                <ThinkingOrb state="solving" size={64} />
+                <ThinkingOrbSlot state="solving" size={64} />
               </div>
               <div style={{ flex: 1 }}>
                 <span style={{ display: 'block', marginBottom: '4px' }}>consensus · borda</span>
@@ -333,8 +348,8 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind = 'generic', 
             <div className="surgery-brand-logo-wrap">
               <span className="surgery-brand-ring" />
               <img
-                src="/images/optimized/msurgery-favicon-64.webp"
-                srcSet="/images/optimized/msurgery-favicon-64.webp 1x, /images/optimized/msurgery-favicon-128.webp 2x"
+                src="/images/optimized/msurgery-logo-64.webp"
+                srcSet="/images/optimized/msurgery-logo-64.webp 1x, /images/optimized/msurgery-logo-128.webp 2x"
                 alt="mSurgery Icon"
                 width={32}
                 height={32}

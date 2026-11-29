@@ -1125,11 +1125,11 @@ export const DataSpaceEcosystemViewer: React.FC = () => {
           <span className="dse-macro-badge">
             <FiLayers /> {lang === 'en' ? 'Inter-Repository Architecture' : 'Arquitectura Inter-Repositorio'}
           </span>
-          <h3 className="dse-macro-title">
+          <h2 className="dse-macro-title">
             {lang === 'en'
               ? 'The Data Space Triad: Ingestion, Search & Sovereign Governance'
               : 'La Tríada del Espacio de Datos: Ingesta, Búsqueda y Gobernanza'}
-          </h3>
+          </h2>
           <p className="dse-macro-subtitle">
             {lang === 'en'
               ? 'A data space cannot function with missing metadata, nor can published assets be discovered without intelligent search. These 3 independent repositories work in concert to power the regional data ecosystem.'
@@ -1150,7 +1150,7 @@ export const DataSpaceEcosystemViewer: React.FC = () => {
                 <div className="dse-macro-node__icon-wrap extract"><FiCpu /></div>
                 <span className="dse-macro-node__step">Repo 01</span>
               </div>
-              <h4 className="dse-macro-node__title">MetaDataXtract</h4>
+              <h3 className="dse-macro-node__title">MetaDataXtract</h3>
               <p className="dse-macro-node__role">
                 {lang === 'en' ? 'Extraction & Semantics · Paper in Prep' : 'Ingesta y Semántica · Paper en Preparación'}
               </p>
@@ -1177,7 +1177,7 @@ export const DataSpaceEcosystemViewer: React.FC = () => {
                 <div className="dse-macro-node__icon-wrap sphere"><FiShield /></div>
                 <span className="dse-macro-node__step">Repo 02</span>
               </div>
-              <h4 className="dse-macro-node__title">ÁGORA Data Sphere</h4>
+              <h3 className="dse-macro-node__title">ÁGORA Data Sphere</h3>
               <p className="dse-macro-node__role">
                 {lang === 'en' ? 'Sovereign Portal & ODRL Contracts' : 'Portal Soberano y Contratos ODRL'}
               </p>
@@ -1204,7 +1204,7 @@ export const DataSpaceEcosystemViewer: React.FC = () => {
                 <div className="dse-macro-node__icon-wrap search"><FiSearch /></div>
                 <span className="dse-macro-node__step">Repo 03</span>
               </div>
-              <h4 className="dse-macro-node__title">metadataSearchTool</h4>
+              <h3 className="dse-macro-node__title">metadataSearchTool</h3>
               <p className="dse-macro-node__role">
                 {lang === 'en' ? 'Hybrid RRF Search & Pydantic AI' : 'Búsqueda Híbrida RRF y Pydantic AI'}
               </p>

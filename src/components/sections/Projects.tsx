@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Icon } from '../icons/Icon';
 import { ProjectVisual, type ProjectVisualKind } from '../projects/ProjectVisual';
@@ -17,14 +16,7 @@ export const Projects: React.FC = () => {
   );
 
   return (
-    <motion.section
-      id="projects"
-      initial={false}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.5 }}
-      className="projects-home"
-    >
+    <section id="projects" className="projects-home">
       <SignalDustBackdrop />
       <div className="projects-heading-row">
         <div>
@@ -48,14 +40,10 @@ export const Projects: React.FC = () => {
           else if (item.id === 'metadataxtract') kind = 'extract';
 
           return (
-            <motion.article
+            <article
               id={`featured-project-${item.id}`}
               key={item.id}
               className="featured-project"
-              initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
             >
               <div className="featured-project-media">
                 <ProjectVisual kind={kind} label={item.title} />
@@ -78,7 +66,7 @@ export const Projects: React.FC = () => {
                   {item.github && <a href={item.github} target="_blank" rel="noopener noreferrer" aria-label={`GitHub — ${item.title}`}><Icon name="github" size={18} /></a>}
                 </div>
               </div>
-            </motion.article>
+            </article>
           );
         })}
       </div>
@@ -89,6 +77,6 @@ export const Projects: React.FC = () => {
           <span className="projects-view-all-arrow">→</span>
         </Link>
       </div>
-    </motion.section>
+    </section>
   );
 };

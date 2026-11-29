@@ -9,6 +9,13 @@
   border-bottom: 1px solid color-mix(in srgb, var(--color-text-primary) 7%, transparent);
   background-color: color-mix(in srgb, var(--color-bg-primary) 86%, transparent);
   backdrop-filter: blur(12px);
+  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.site-header--hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .site-header-inner {
@@ -160,6 +167,11 @@
   cursor: pointer;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
+  transition: color var(--duration-fast), transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.language-option:active {
+  transform: scale(0.95);
 }
 
 .language-option:hover,
@@ -288,6 +300,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-header,
   .nav-link::after {
     transition: none;
   }

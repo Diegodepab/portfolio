@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { getAllPosts } from '../../utils/blog';
 import { SectionHeading } from '../ui/SectionHeading';
 import { useLanguage } from '../../context/LanguageContext';
@@ -14,7 +14,7 @@ export const LatestBlogs: React.FC = () => {
   if (posts.length === 0) return null;
 
   return (
-    <motion.section
+    <m.section
       id="latest-blogs"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -46,6 +46,6 @@ export const LatestBlogs: React.FC = () => {
         .all-posts-link { margin-top: 28px; color: var(--color-accent-2); font-family: var(--font-mono); font-size: 13px; }
         @media (max-width: 760px) { .latest-blogs-grid { grid-template-columns: 1fr; } .latest-blog-card { min-height: 190px; } }
       `}</style>
-    </motion.section>
+    </m.section>
   );
 };

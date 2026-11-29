@@ -17,11 +17,21 @@
   gap: clamp(2rem, 5vw, 4.5rem);
 }
 
+@keyframes hero-glide {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
 .hero-eyebrow {
   margin: 0 0 24px;
   color: var(--color-accent-3);
   font: 0.75rem/1.6 var(--font-mono);
   letter-spacing: 0.08em;
+  animation: hero-glide 520ms var(--ease-out-expo) both;
 }
 
 .hero-name {
@@ -41,6 +51,7 @@
   letter-spacing: -0.035em;
   line-height: 1.14;
   text-wrap: balance;
+  animation: hero-glide 620ms var(--ease-out-expo) 50ms both;
 }
 
 .hero-description {
@@ -49,6 +60,7 @@
   color: var(--color-text-primary);
   font-size: 1.02rem;
   line-height: 1.75;
+  animation: hero-glide 680ms var(--ease-out-expo) 90ms both;
 }
 
 .hero-cta {
@@ -56,6 +68,20 @@
   align-items: center;
   gap: 1.5rem;
   margin-top: 36px;
+  animation: hero-glide 720ms var(--ease-out-expo) 130ms both;
+}
+
+.hero-cta .button span {
+  display: inline-block;
+  transition: transform 240ms var(--ease-out-expo);
+}
+
+.hero-cta .button:hover span {
+  transform: translate(3px, -3px);
+}
+
+.hero-cta .button:active {
+  transform: scale(0.97);
 }
 
 .hero-cta .btn-outline {
@@ -85,7 +111,7 @@
   border-radius: 14px;
   background: var(--color-bg-secondary);
   box-shadow: 0 16px 36px color-mix(in srgb, var(--color-bg-primary) 70%, transparent);
-  transition: transform var(--duration-normal) var(--ease-out-expo);
+  transition: transform 420ms var(--ease-out-expo), box-shadow 420ms var(--ease-out-expo);
 }
 
 .hero-frame::after {
@@ -95,6 +121,7 @@
   content: '';
   opacity: 0.35;
   pointer-events: none;
+  transition: opacity 420ms var(--ease-out-expo);
 }
 
 .hero-frame img {
@@ -102,6 +129,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 600ms var(--ease-out-expo);
 }
 
 .hero-frame--landscape {
@@ -135,7 +163,41 @@
 }
 
 .hero-frame:hover {
+  z-index: 4;
   border-color: var(--color-accent-1);
+  transform: translateY(-6px) rotate(0deg) scale(1.02);
+  box-shadow:
+    0 24px 48px color-mix(in srgb, var(--color-bg-primary) 78%, transparent),
+    0 0 28px color-mix(in srgb, var(--color-accent-1) 18%, transparent);
+}
+
+.hero-frame:hover::after {
+  opacity: 0.16;
+}
+
+.hero-frame:hover img {
+  transform: scale(1.045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-eyebrow,
+  .hero-statement,
+  .hero-description,
+  .hero-cta {
+    animation: none;
+  }
+
+  .hero-frame,
+  .hero-frame::after,
+  .hero-frame img,
+  .hero-cta .button span {
+    transition: none;
+  }
+
+  .hero-frame:hover,
+  .hero-frame:hover img {
+    transform: none;
+  }
 }
 
 @media (max-width: 768px) {

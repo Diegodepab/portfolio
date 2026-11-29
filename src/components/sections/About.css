@@ -38,6 +38,11 @@
   border: 1px solid var(--color-bg-secondary);
   border-radius: 4px;
   background-color: var(--color-bg-surface);
+  transition: transform 240ms var(--ease-out-expo);
+}
+
+.about-language:hover {
+  transform: translateY(-2px);
 }
 
 .about-language__flag {
@@ -78,7 +83,7 @@
   border: 2px solid var(--color-accent-2);
   border-radius: var(--border-radius);
   content: '';
-  transition: top var(--duration-normal) var(--ease-out-expo), left var(--duration-normal) var(--ease-out-expo);
+  transition: transform var(--duration-normal) var(--ease-out-expo);
 }
 
 .about-image__img {
@@ -90,7 +95,7 @@
   display: block;
   box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
   filter: grayscale(35%) contrast(1.05);
-  transition: filter var(--duration-normal) var(--ease-out-expo);
+  transition: filter var(--duration-normal) var(--ease-out-expo), transform 420ms var(--ease-out-expo);
 }
 
 .about-image__tint {
@@ -106,6 +111,7 @@
 .about-image__frame:hover .about-image__img,
 .about-image__frame:focus-within .about-image__img {
   filter: none;
+  transform: translate(-3px, -3px);
 }
 
 .about-image__frame:hover .about-image__tint,
@@ -115,8 +121,7 @@
 
 .about-image__frame:hover::after,
 .about-image__frame:focus-within::after {
-  top: 15px;
-  left: 15px;
+  transform: translate(-6px, -6px);
 }
 
 .about-skills-container {

@@ -81,7 +81,7 @@
 
 .dse-macro-node.active {
   border-color: var(--color-accent-1);
-  background: color-mix(in srgb, var(--color-accent-1) 8%, var(--color-bg-surface));
+  background: color-mix(in srgb, var(--color-accent-1) 6%, var(--color-bg-secondary));
   box-shadow: 0 0 20px color-mix(in srgb, var(--color-accent-1) 25%, transparent);
 }
 
@@ -109,8 +109,9 @@
 
 .dse-macro-node__step {
   font: 0.65rem var(--font-mono);
-  color: var(--color-accent-2);
-  background: color-mix(in srgb, var(--color-accent-2) 12%, transparent);
+  color: var(--color-text-heading);
+  background: color-mix(in srgb, var(--color-accent-2) 16%, var(--color-bg-secondary));
+  border: 1px solid color-mix(in srgb, var(--color-accent-2) 32%, transparent);
   padding: 2px 8px;
   border-radius: 4px;
 }
@@ -124,14 +125,14 @@
 
 .dse-macro-node__role {
   margin: 0 0 12px;
-  color: var(--color-accent-1);
+  color: color-mix(in srgb, var(--color-accent-1) 62%, var(--color-text-heading));
   font-size: 0.72rem;
   font-family: var(--font-mono);
 }
 
 .dse-macro-node__desc {
   margin: 0 0 14px;
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
   font-size: 0.78rem;
   line-height: 1.45;
 }
@@ -141,7 +142,7 @@
   align-items: center;
   gap: 6px;
   font: 0.62rem var(--font-mono);
-  color: var(--color-accent-3);
+  color: color-mix(in srgb, var(--color-accent-3) 65%, var(--color-text-heading));
   border-top: 1px solid color-mix(in srgb, var(--color-accent-3) 14%, transparent);
   padding-top: 10px;
   width: 100%;

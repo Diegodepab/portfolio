@@ -176,9 +176,9 @@ export const IoTArchitectureFlow: React.FC = () => {
           <span className="iot-arch-console__badge">
             <FiLayers /> {lang === 'en' ? 'System Topology & Pipeline' : 'Topología de Arquitectura'}
           </span>
-          <h3 className="iot-arch-console__title">
+          <h2 className="iot-arch-console__title">
             {lang === 'en' ? 'End-to-End IoT & Telemedicine Architecture' : 'Arquitectura Integral IoT y Telemedicina'}
-          </h3>
+          </h2>
         </div>
 
         <div className="iot-arch-console__tabs">
@@ -354,7 +354,7 @@ export const IoTArchitectureFlow: React.FC = () => {
                 <span className="inspector-eyebrow">
                   {lang === 'en' ? 'Selected Architecture Node' : 'Componente de Arquitectura Seleccionado'}
                 </span>
-                <h4>{active.name[lang]}</h4>
+                <h3>{active.name[lang]}</h3>
                 <p className="inspector-subtitle">{active.role[lang]}</p>
               </div>
 
@@ -367,11 +367,11 @@ export const IoTArchitectureFlow: React.FC = () => {
 
             <div className="inspector-body-grid">
               <div className="inspector-col">
-                <h5>{lang === 'en' ? 'Engineering Function' : 'Función de Ingeniería'}</h5>
+                <h4>{lang === 'en' ? 'Engineering Function' : 'Función de Ingeniería'}</h4>
                 <p>{active.specs[lang]}</p>
               </div>
               <div className="inspector-col">
-                <h5>{lang === 'en' ? 'Data Pipeline Role' : 'Papel en el Flujo de Datos'}</h5>
+                <h4>{lang === 'en' ? 'Data Pipeline Role' : 'Papel en el Flujo de Datos'}</h4>
                 <p>{active.flow[lang]}</p>
               </div>
             </div>

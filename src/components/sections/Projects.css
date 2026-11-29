@@ -649,10 +649,10 @@
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; margin: -1px; padding: 0; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-@media (max-width: 1050px) { .featured-project, .featured-project:nth-child(even) { grid-template-columns: 1fr; }.featured-project:nth-child(even) .featured-project-media { order: 0; }.featured-project-media, .featured-project:nth-child(even) .featured-project-media { height: 360px; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--color-accent-3) 12%, transparent); }.projects-page-hero { grid-template-columns: 1fr; gap: 38px; }.catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .projects-home { padding: 80px 0; }.projects-heading-row { align-items: start; flex-direction: column; }.featured-project-media, .featured-project:nth-child(even) .featured-project-media { height: 310px; }.featured-project-copy { padding: 28px 22px; }.projects-page { padding-top: calc(var(--nav-height) + 28px); }.projects-page-hero { padding: 26px 20px; }.projects-page-signal { width: 100%; justify-self: center; }.projects-company-context { align-items: flex-start; flex-direction: column; }.projects-company-context button { margin-left: 0; padding-left: 0; }.projects-filter-row { align-items: stretch; flex-direction: column; }.projects-select-wrap, .projects-select-wrap select { width: 100%; max-width: none; }.projects-type-tabs { overflow-x: auto; }.projects-type-tabs button { flex: 1 0 auto; }.projects-clear-btn { justify-content: center; margin-left: 0; }.catalog-grid { grid-template-columns: 1fr; } }
-@media (max-width: 480px) { .project-status { display: none; }.featured-project-media, .featured-project:nth-child(even) .featured-project-media { height: 270px; }.cluster-node { width: 82px; min-height: 70px; padding: 8px; }.project-palette-strip span { padding: 6px; }.project-palette-strip i { width: 12px; }.projects-page-hero h1 { font-size: 2.65rem; }.projects-results-meta span:last-child { display: none; } .project-visual-surgery .surgery-vital:last-child { display: none; } .project-visual-surgery .surgery-brand { transform: scale(0.85); padding: 6px 12px; } .project-visual-surgery .surgery-wave-display { inset: 32px 8px 30px; } }
-@media (prefers-reduced-motion: reduce) { .featured-project, .catalog-card, .project-visual * { transition: none !important; animation: none !important; } }
+@media (max-width: 1050px) { .featured-project, .featured-project:nth-child(even) { grid-template-columns: 1fr; }.featured-project:nth-child(even) .featured-project-media { order: 0; }.featured-project-media, .featured-project:nth-child(even) .featured-project-media { height: 360px; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--color-accent-3) 12%, transparent); } }
+@media (max-width: 760px) { .projects-home { padding: 80px 0; }.projects-heading-row { align-items: start; flex-direction: column; }.featured-project-media, .featured-project:nth-child(even) .featured-project-media { height: 310px; }.featured-project-copy { padding: 28px 22px; } }
+@media (max-width: 480px) { .project-status { display: none; }.featured-project-media, .featured-project:nth-child(even) .featured-project-media { height: 270px; }.cluster-node { width: 82px; min-height: 70px; padding: 8px; }.project-palette-strip span { padding: 6px; }.project-palette-strip i { width: 12px; } .project-visual-surgery .surgery-vital:last-child { display: none; } .project-visual-surgery .surgery-brand { transform: scale(0.85); padding: 6px 12px; } .project-visual-surgery .surgery-wave-display { inset: 32px 8px 30px; } }
+@media (prefers-reduced-motion: reduce) { .featured-project, .project-visual * { transition: none !important; animation: none !important; } }
 
 /* EDAAN Data Space End-to-End Lifecycle Visual */
 .project-visual-edaan-lifecycle {
@@ -755,7 +755,7 @@
   justify-content: center;
   position: relative;
   z-index: 3;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .dataspace-grid-node:hover {

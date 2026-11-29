@@ -264,7 +264,7 @@
   text-transform: uppercase;
 }
 
-.inspector-head h4 {
+.inspector-head h3 {
   margin: 4px 0 2px;
   color: var(--color-text-heading);
   font-size: 1.15rem;
@@ -298,7 +298,7 @@
   margin-top: 14px;
 }
 
-.inspector-col h5 {
+.inspector-col h4 {
   margin: 0 0 6px;
   color: var(--color-text-heading);
   font-size: 0.8rem;

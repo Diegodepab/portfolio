@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { featuredProjects } from '../../data/projects';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
+import { projectSummaries } from '../../data/projectsSummary';
 import { useLanguage } from '../../context/LanguageContext';
 import { FiArrowUpRight, FiBriefcase, FiMapPin } from 'react-icons/fi';
 import { SectionHeading } from '../ui/SectionHeading';
@@ -30,7 +31,7 @@ export const Experience: React.FC = () => {
   const { lang } = useLanguage();
   const job = experiences[activeTabId];
   const projects = job.projectIds
-    .map(id => featuredProjects.find(project => project.id === id))
+    .map(id => projectSummaries.find(project => project.id === id))
     .filter(project => project !== undefined);
   const start = `${job.startDate.month[lang]} ${job.startDate.year}`;
   const end = job.current
@@ -80,11 +81,11 @@ export const Experience: React.FC = () => {
               <span>{String(index + 1).padStart(2, '0')}</span>{item.company}
             </button>
           ))}
-          <motion.i className="experience-tab-marker" animate={{ y: activeTabId * 52 }} transition={{ duration: .25 }} />
+          <m.i className="experience-tab-marker" animate={{ y: activeTabId * 52 }} transition={{ duration: .25 }} />
         </div>
 
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={job.id} id={`job-panel-${activeTabId}`} role="tabpanel" aria-labelledby={`job-tab-${activeTabId}`} className={`experience-card experience-card--${job.id}${projects.length > 0 ? ' experience-card--with-projects' : ''}`} initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: .22 }}>
+          <m.div key={job.id} id={`job-panel-${activeTabId}`} role="tabpanel" aria-labelledby={`job-tab-${activeTabId}`} className={`experience-card experience-card--${job.id}${projects.length > 0 ? ' experience-card--with-projects' : ''}`} initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: .22 }}>
             <header className="experience-header">
               <p className="experience-eyebrow">{String(activeTabId + 1).padStart(2, '0')} / {String(experiences.length).padStart(2, '0')} · {start} — {end}</p>
               <h3>
@@ -111,7 +112,7 @@ export const Experience: React.FC = () => {
               </div>
             </div>
             {job.photos && job.photos.length > 0 && <ExperienceGallery photos={job.photos} />}
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
     </section>

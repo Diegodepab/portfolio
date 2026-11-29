@@ -86,7 +86,21 @@
   cursor: pointer;
   filter: drop-shadow(0 0 0 transparent);
   place-items: center;
-  transition: filter var(--duration-normal), background-color var(--duration-normal);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter var(--duration-normal), background-color var(--duration-normal);
+}
+
+.pokemon-trigger:hover {
+  transform: scale(1.15);
+}
+
+.pokemon-trigger:active {
+  transform: scale(0.92) rotate(-10deg);
+}
+
+@keyframes pokemon-swap {
+  0% { transform: scale(0.8); }
+  65% { transform: scale(1.1); }
+  100% { transform: scale(1); }
 }
 
 .pokemon-trigger-wrap .pokemon-trigger {
@@ -102,6 +116,7 @@
 .pokemon-trigger__image {
   object-fit: contain;
   image-rendering: pixelated;
+  animation: pokemon-swap 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .pokemon-trigger:hover,
@@ -166,5 +181,14 @@
   .side-social-link,
   .pokemon-trigger {
     transition: none;
+  }
+
+  .pokemon-trigger:hover,
+  .pokemon-trigger:active {
+    transform: none;
+  }
+
+  .pokemon-trigger__image {
+    animation: none;
   }
 }
