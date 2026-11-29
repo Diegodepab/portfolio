@@ -64,8 +64,8 @@ export function mountMetal(root: HTMLElement, canvas: HTMLCanvasElement, glow: H
         } else {
           updateInstance(instance, { cssWidth, cssHeight, cornerRadius, kind: options.shape, scale: options.scale });
         }
-        root.style.setProperty('--mfx-radius', `${cornerRadius}px`);
         if (geometry !== previousGeometry || glowDirty) {
+          root.style.setProperty('--mfx-radius', `${cornerRadius}px`);
           unregisterGlowInstance(instance);
           glows.delete(instance);
           glow.replaceChildren();

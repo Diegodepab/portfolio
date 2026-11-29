@@ -2,7 +2,7 @@ import { Component, Suspense, useCallback, useEffect, useRef, useState, type Rea
 import { useEffectVisibility, useVisualEffects } from '../../../performance/useVisualEffects';
 import { reduceEffects } from '../../../performance/effectsStore';
 import { preloadResponsiveImage, type ImageSource } from '../../../utils/responsiveImages';
-import { CSS_TRANSITION_EFFECTS, DEFAULT_TRANSITION_EFFECTS, createEffectQueue, isPixelTransition, type ImageTransitionEffect } from './effects';
+import { CSS_TRANSITION_EFFECTS, canUsePixelTransitions, createEffectQueue, isPixelTransition, type ImageTransitionEffect } from './effects';
 import { LazyPixelTransitionLayer, loadPixelTransition } from './pixelTransitionLoader';
 import './ImageTransitionStage.css';
 
@@ -25,7 +25,7 @@ class PixelBoundary extends Component<{ children: ReactNode; onFailure: () => vo
 }
 
 export const ImageTransitionStage = <Item,>({ items, activeIndex, getSource, renderItem,
-  effects = DEFAULT_TRANSITION_EFFECTS, getEffects, className = '', onSettledIndexChange,
+  effects = CSS_TRANSITION_EFFECTS, getEffects, className = '', onSettledIndexChange,
 }: ImageTransitionStageProps<Item>) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const { visible } = useEffectVisibility(stageRef);
@@ -40,7 +40,7 @@ export const ImageTransitionStage = <Item,>({ items, activeIndex, getSource, ren
   const previous = useRef<ImageTransitionEffect | null>(null);
   const callbacks = useRef({ getSource, getEffects, onSettledIndexChange });
   callbacks.current = { getSource, getEffects, onSettledIndexChange };
-  const pixelAllowed = quality === 'full' && visible && !reducedMotion;
+  const pixelAllowed = quality === 'full' && visible && !reducedMotion && canUsePixelTransitions();
 
   const complete = useCallback(() => {
     const current = transitionRef.current;

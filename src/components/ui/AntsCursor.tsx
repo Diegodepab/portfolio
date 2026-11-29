@@ -64,7 +64,9 @@ export const AntsCursor: React.FC<AntsCursorProps> = ({
     }
 
     const paletteObserver = color.startsWith('var(')
-      ? new MutationObserver(syncCursor)
+      ? new MutationObserver(() => {
+          if (cursor) syncCursor();
+        })
       : null;
     paletteObserver?.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
 

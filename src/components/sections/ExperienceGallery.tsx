@@ -4,7 +4,6 @@ import type { JobExperience } from '../../types/portfolio';
 import { ImageTransitionStage } from '../ui/image-transitions/ImageTransitionStage';
 import {
   CSS_TRANSITION_EFFECTS,
-  DEFAULT_TRANSITION_EFFECTS,
   type ImageTransitionEffect,
 } from '../ui/image-transitions/effects';
 import './ExperienceGallery.css';
@@ -13,15 +12,7 @@ interface ExperienceGalleryProps {
   photos: NonNullable<JobExperience['photos']>;
 }
 
-type ExperiencePhoto = NonNullable<JobExperience['photos']>[number];
-
-const getExperienceEffects = (
-  from: ExperiencePhoto,
-  to: ExperiencePhoto,
-): readonly ImageTransitionEffect[] =>
-  from.kind === 'logo' || to.kind === 'logo'
-    ? CSS_TRANSITION_EFFECTS
-    : DEFAULT_TRANSITION_EFFECTS;
+const getExperienceEffects = (): readonly ImageTransitionEffect[] => CSS_TRANSITION_EFFECTS;
 
 export const ExperienceGallery = ({ photos }: ExperienceGalleryProps) => {
   const { lang } = useLanguage();
