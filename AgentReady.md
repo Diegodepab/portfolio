@@ -2,7 +2,7 @@
 
 ## 1. Context & Purpose
 This file provides context for any AI agents interacting with this repository or deployed website.
-- **Project**: Diego de Pablos' Professional Portfolio
+- **Project**: Diego De Pablo's Professional Portfolio
 - **Role**: Software Engineer, Data Spaces & AI Architect
 - **Goal**: Highlight key projects, skills, and professional experience with an interactive, accessible, and fast interface.
 
