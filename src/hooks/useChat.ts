@@ -12,7 +12,7 @@ const createId = () => `msg-${Date.now()}-${++messageCounter}`;
 
 import { experiences } from '../data/experience';
 import { education, certificates } from '../data/education';
-import { featuredProjects } from '../data/projects';
+import { projectSummaries } from '../data/projectsSummary';
 
 // ─── Experience calculator ───────────────────────────────────────────
 const calculateTotalExperienceMonths = () => {
@@ -66,7 +66,7 @@ const matchHeuristic = (text: string, lang: 'en' | 'es'): HeuristicMatch | null 
   const totalMonths = calculateTotalExperienceMonths();
   const years = Math.floor(totalMonths / 12);
   const companies = experiences.map(e => `**${e.company}**`).join(', ');
-  const shuffledProjects = [...featuredProjects].sort(() => 0.5 - Math.random()).slice(0, 2);
+  const shuffledProjects = [...projectSummaries].sort(() => 0.5 - Math.random()).slice(0, 2);
   const projNames = shuffledProjects.map(p => `**${p.name[lang]}**`).join(lang === 'en' ? ' and ' : ' y ');
   const degrees = education.map(e => `**${e.degree[lang]}** — ${e.field[lang]}`).join(lang === 'en' ? ' and ' : ' y ');
   const certs = certificates.map(c => `*${c.name[lang]}*`).join(', ');

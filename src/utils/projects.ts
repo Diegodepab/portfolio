@@ -1,4 +1,4 @@
-import { featuredProjects } from '../data/projects';
+import { projectSummaries } from '../data/projectsSummary';
 import { getAllPosts } from './blog';
 import type { ProjectTag, ProjectCategory } from '../types/portfolio';
 import type { LanguageCode } from '../types/portfolio';
@@ -32,7 +32,7 @@ export const CATEGORY_LABELS: Record<ProjectCategory, { en: string; es: string }
 
 export const getUnifiedItems = (lang: LanguageCode): UnifiedItem[] => {
   // Convert projects
-  const projectItems: UnifiedItem[] = featuredProjects.map(p => ({
+  const projectItems: UnifiedItem[] = projectSummaries.map(p => ({
     type: 'project' as const,
     id: p.id,
     title: p.name[lang],

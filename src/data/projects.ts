@@ -1,32 +1,26 @@
 import type { Project } from '../types/portfolio';
+import { projectSummaries } from './projectsSummary';
 
-/**
- * Project catalog — scalable structure.
- * 
- * To add a new project, copy any entry below and fill in:
- *   id, name (en/es), description (en/es), technologies[], tag, category
- *   Optional: company, github, link, image, featured
- * 
- * Tags:    'professional' | 'personal'
- * Categories: 'full-stack' | 'backend' | 'infrastructure' | 'data-science' | 'use-case'
- */
-export const featuredProjects: Project[] = [
-  // ─── Selected work shown on the home page ───────────────────────
-  {
-    id: 'kubernetes-platform',
-    name: { en: 'Kubernetes Operations & GitOps', es: 'Operaciones Kubernetes & GitOps' },
-    description: {
-      en: 'A hands-on environment focused on real-world architecture and operations for cloud-native applications. This project illustrates the complete migration and scaling path of an application: starting with local containers and ending in a robust ecosystem on Kubernetes.',
-      es: 'Un entorno práctico centrado en la arquitectura y operaciones del mundo real para aplicaciones nativas de la nube. Este proyecto ilustra el camino completo de migración y escalado de una aplicación: comenzando con contenedores locales y finalizando en un ecosistema robusto en Kubernetes.',
-    },
-    shortDescription: {
-      en: 'Kubernetes & GitOps Infrastructure Lab',
-      es: 'Laboratorio de Infraestructura Kubernetes y GitOps',
-    },
-    technologies: ['Kubernetes', 'Docker', 'Helm', 'Argo CD', 'Sealed Secrets', 'Envoy', 'Longhorn', 'Prometheus', 'Grafana'],
-    tag: 'professional',
-    category: 'infrastructure',
-    github: 'https://github.com/Diegodepab/kubernetes-deployment',
+type ProjectDetails = Omit<
+  Project,
+  | 'id'
+  | 'name'
+  | 'description'
+  | 'shortDescription'
+  | 'technologies'
+  | 'tag'
+  | 'category'
+  | 'company'
+  | 'link'
+  | 'github'
+  | 'image'
+  | 'imageFit'
+  | 'previewImage'
+  | 'featured'
+>;
+
+const PROJECT_DETAILS: Record<string, ProjectDetails> = {
+  'kubernetes-platform': {
     roleHighlight: {
       en: 'Architected the progression from local Docker Compose to a production-ready Kubernetes cluster, implementing GitOps workflows, secret management, and distributed storage.',
       es: 'Diseñé la evolución desde un entorno local con Docker Compose hasta un clúster productivo de Kubernetes, implementando flujos GitOps, gestión de secretos y almacenamiento distribuido.',
@@ -49,22 +43,8 @@ export const featuredProjects: Project[] = [
         es: 'Fase 00: Local Compose. Fase 01 y 02: K8s Basics y manifiestos puros. Fase 03: Empaquetado con Helm. Fase 04: Seguridad con Sealed Secrets. Fase 05: Almacenamiento distribuido Longhorn. Fase 06: Tráfico y certificados con Envoy Gateway.',
       },
     },
-    featured: false,
   },
-  {
-    id: 'tfg-patient-monitoring',
-    name: {
-      en: 'Patient Monitoring Bracelet',
-      es: 'Pulsera de Seguimiento de Pacientes',
-    },
-    description: {
-      en: 'An end-to-end remote monitoring system combining an IoT wristband prototype with a telemedicine web platform.',
-      es: 'Sistema de telemonitorización que combina un prototipo de pulsera IoT con una plataforma web de telemedicina.',
-    },
-    technologies: ['IoT', 'ESP32', 'C++', 'FastAPI', 'SvelteKit', 'PostgreSQL', 'MQTT', 'Docker'],
-    tag: 'personal',
-    category: 'use-case',
-    github: 'https://github.com/Diegodepab/TFG_Pulsera_Seguimiento_Pacientes_Avanzada_Edad',
+  'tfg-patient-monitoring': {
     awardBadge: {
       en: 'Biomedical Hardware · Database Connectivity · Clinical Platform & Patient Management',
       es: 'Hardware biomédico · Conexión a base de datos · Plataforma clínica y gestión de pacientes',
@@ -321,43 +301,8 @@ export const featuredProjects: Project[] = [
         es: 'Desarrollé el sistema completo abarcando electrónica, firmware en C++, comunicaciones IoT, diseño de API REST, modelado de datos, desarrollo frontend e infraestructura de despliegue con contenedores. El proyecto obtuvo una calificación de 10.0 con Matrícula de Honor.',
       },
     },
-    featured: true,
   },
-
-  // ─── Khaos Research ───────────────────────────────────────────────
-  {
-    id: 'edaan-data-space',
-    name: {
-      en: 'Federated Data Space Ecosystem (EDAAN)',
-      es: 'Ecosistema de Espacios de Datos Federados (EDAAN)',
-    },
-    description: {
-      en: 'An enterprise-grade data space architecture combining automated DCAT-AP metadata extraction, hybrid AI search with conversational agents, and sovereign data exchange over high-availability Kubernetes infrastructure.',
-      es: 'Arquitectura de espacio de datos federado que integra extracción automatizada de metadatos DCAT-AP, motor de búsqueda híbrido con agentes IA conversacionales y gobernanza soberana sobre infraestructura Kubernetes de alta disponibilidad.',
-    },
-    shortDescription: {
-      en: 'Sovereign Data Space & AI Discovery Ecosystem',
-      es: 'Ecosistema de Espacio de Datos e IA de Descubrimiento',
-    },
-    technologies: [
-      'Next.js 16',
-      'FastAPI',
-      'Python',
-      'Qdrant (Vectors)',
-      'Elasticsearch 8',
-      'Pydantic AI',
-      'DCAT-AP v2',
-      'JSON-LD',
-      'Kubernetes',
-      'Docker',
-      'Apache Tika',
-      'MongoDB',
-    ],
-    tag: 'professional',
-    category: 'use-case',
-    company: 'Khaos Research',
-    link: 'https://edaan.agora-datalab.eu/',
-    github: 'https://github.com/KhaosResearch/MetaDataXtract',
+  'edaan-data-space': {
     awardBadge: {
       en: 'Federated Ecosystem · DCAT-AP Metadata Pipeline · Hybrid AI Search Broker',
       es: 'Ecosistema Federado · Pipeline de Metadatos DCAT-AP · Broker de Búsqueda Híbrida IA',
@@ -389,36 +334,8 @@ export const featuredProjects: Project[] = [
       en: 'Architected and developed the federated data space ecosystem: from deterministic extraction and security pipelines to hybrid vector search, Pydantic AI agent integration, and Kubernetes operations.',
       es: 'Diseñé y desarrollé integralmente el ecosistema de espacios de datos: desde los pipelines de extracción y seguridad hasta la búsqueda híbrida vectorial, agentes en Pydantic AI y despliegue en Kubernetes.',
     },
-    featured: true,
   },
-  {
-    id: 'agrivision-agrifed',
-    name: {
-      en: 'AgriVision & AgriFed: Data-Centric AI & Federated Learning',
-      es: 'AgriVision & AgriFed: IA Data-Centric y Aprendizaje Federado',
-    },
-    description: {
-      en: 'A two-stage computer vision platform for agriculture: automated data curation, perceptual deduplication, and anti-leakage audit (AgriVision), coupled with privacy-preserving collaborative model training across distributed cooperative nodes via Flower (AgriFed).',
-      es: 'Plataforma en dos fases de visión artificial agrícola: curación automatizada, deduplicación perceptual y prevención de data leakage (AgriVision), combinada con entrenamiento colaborativo privado entre cooperativas agrícolas mediante Flower (AgriFed).',
-    },
-    shortDescription: {
-      en: 'Data-Centric AI & Federated Vision Platform',
-      es: 'Plataforma de IA Data-Centric y Visión Federada',
-    },
-    technologies: [
-      'PyTorch',
-      'Flower (FL)',
-      'FiftyOne',
-      'FastAPI',
-      'Docker',
-      'MongoDB',
-      'Computer Vision',
-      'CKAN / Open Data',
-    ],
-    tag: 'professional',
-    category: 'data-science',
-    company: 'Khaos Research',
-    github: 'https://github.com/Diegodepab/agrivision-khaos',
+  'agrivision-agrifed': {
     awardBadge: {
       en: '2-Phase Architecture · Data-Centric Curation · Distributed FL Aggregator',
       es: 'Arquitectura en 2 Fases · Curación Data-Centric · Agregador FL Distribuido',
@@ -463,24 +380,8 @@ export const featuredProjects: Project[] = [
         es: 'Desarrollé el flujo autónomo de curación (`make run`), trazabilidad en MongoDB, embeddings con FiftyOne y los benchmarks de simulación federada en Flower, permitiendo entrenar modelos multi-entidad sin transferir datos crudos.',
       },
     },
-    featured: true,
   },
-  {
-    id: 'titan-workflow',
-    name: { en: 'TITAN Workflow Agent', es: 'Agente de Flujos TITAN' },
-    description: {
-      en: 'Autonomous LLM agent integrated into TITAN, a semantic Big Data software platform. It manages the lifecycle of scientific workflows, seamlessly translating natural language requests into complex orchestrated pipelines.',
-      es: 'Agente LLM autónomo integrado en TITAN, una plataforma semántica de Big Data. Gestiona el ciclo de vida de flujos de trabajo científicos, traduciendo peticiones en lenguaje natural a pipelines orquestados complejos.',
-    },
-    shortDescription: {
-      en: 'Semantic Workflow LLM Agent',
-      es: 'Agente LLM para Flujos Semánticos',
-    },
-    technologies: ['LLMs', 'Python', 'Agentic Workflows', 'Apache Spark', 'Kafka'],
-    tag: 'professional',
-    category: 'use-case',
-    company: 'Khaos Research',
-    link: 'https://www.sciencedirect.com/science/article/pii/S0950705121007516',
+  'titan-workflow': {
     roleHighlight: {
       en: 'Evolved the LLM inclusion, improving its analytical reasoning and transforming it into an active agent capable of constructing and integrating pipelines directly into the web platform.',
       es: 'Evolucioné la inclusión del LLM, mejorando su análisis y transformándolo en un agente activo capaz de armar e integrar pipelines de forma autónoma en la plataforma web.',
@@ -501,27 +402,10 @@ export const featuredProjects: Project[] = [
       contribution: {
         en: 'Spearheaded the LLM web integration, enhanced its reasoning prompts, and developed the execution hooks to generate actionable pipeline structures on the TITAN interface.',
         es: 'Lideré la integración web del LLM, mejoré sus prompts de razonamiento y desarrollé los hooks de ejecución para generar estructuras de pipeline funcionales en la interfaz de TITAN.',
-      }
+      },
     },
-    featured: false,
   },
-
-  {
-    id: 'alignx',
-    name: { en: 'AlignX Ontology Mapper', es: 'Mapeador de Ontologías AlignX' },
-    description: {
-      en: 'Multi-strategy ontology alignment engine that orchestrates an extensible catalog of mappers (lexical, semantic, structural, Gromov-Wasserstein, cross-lingual, and more) together with external OAEI-compatible matchers (LogMap, AML, BERTMap). A smart recommender profiles the input ontologies and selects the optimal execution plan automatically.',
-      es: 'Motor de alineación de ontologías multi-estrategia que orquesta un catálogo extensible de mapeadores (léxicos, semánticos, estructurales, Gromov-Wasserstein, cross-lingual, y más) junto con motores externos compatibles con OAEI (LogMap, AML, BERTMap). Un recomendador inteligente perfila las ontologías de entrada y selecciona el plan de ejecución óptimo automáticamente.',
-    },
-    shortDescription: {
-      en: 'Multi-Strategy Ontology Alignment',
-      es: 'Alineación de Ontologías Multi-Estrategia',
-    },
-    technologies: ['Python', 'FastAPI', 'Next.js', 'RDFLib', 'Docker', 'S-BERT'],
-    tag: 'professional',
-    category: 'use-case',
-    company: 'Khaos Research',
-    link: 'https://github.com/KhaosResearch/AlignX',
+  'alignx': {
     repositoryNotice: {
       en: 'Private repository — Khaos Research internal tool.',
       es: 'Repositorio privado — herramienta interna de Khaos Research.',
@@ -546,35 +430,14 @@ export const featuredProjects: Project[] = [
     },
     media: [
       {
-        type: 'image' as const,
+        type: 'image',
         src: '/images/khaos/alignx/screenshot.png',
         alt: { en: 'AlignX alignment report with signal weights and match results', es: 'Reporte de alineación AlignX con pesos de señales y resultados de matching' },
         title: { en: 'AlignX Alignment Report — 98% confidence matches with MetaAnalyzer signal weights', es: 'Reporte de Alineación AlignX — matches con 98% de confianza y pesos del MetaAnalyzer' },
-      }
+      },
     ],
-    featured: false,
   },
-
-  {
-    id: 'landcoverpy',
-    name: {
-      en: 'LandCoverPy: Distributed Satellite Pipeline',
-      es: 'LandCoverPy: Pipeline Satelital Distribuido',
-    },
-    description: {
-      en: 'Scalable distributed workflow for high-resolution land cover and land use classification across large geographic areas (Mediterranean Basin). Orchestrates Sentinel-2 satellite granule ingestion with Dask, atomic MongoDB coordination locks, and MinIO/S3 lifecycle management, reducing data processing overhead by 80%.',
-      es: 'Flujo de trabajo distribuido y escalable para la clasificación de cobertura terrestre de alta resolución en grandes áreas geográficas (Cuenca del Mediterráneo). Orquesta la ingesta de imágenes Sentinel-2 con Dask, sincronización atómica en MongoDB y ciclo de vida en MinIO/S3, reduciendo un 80% los tiempos de procesamiento.',
-    },
-    shortDescription: {
-      en: 'Distributed Satellite Imagery & ML Pipeline',
-      es: 'Pipeline Distribuido Satelital e Inferencia ML',
-    },
-    technologies: ['Python', 'Dask', 'Sentinel-2', 'MongoDB', 'Docker', 'MinIO', 'GeoTIFF', 'Rasterio'],
-    tag: 'professional',
-    category: 'data-science',
-    company: 'Khaos Research',
-    github: 'https://github.com/KhaosResearch/landcoverpy',
-    link: 'https://doi.org/10.1186/s40537-023-00770-z',
+  'landcoverpy': {
     awardBadge: {
       en: 'Published in Springer Nature Journal of Big Data (DOI: 10.1186/s40537-023-00770-z)',
       es: 'Publicado en Journal of Big Data · Springer Nature (DOI: 10.1186/s40537-023-00770-z)',
@@ -607,7 +470,7 @@ export const featuredProjects: Project[] = [
       },
       challenge: {
         en: 'Classifying multi-temporal land cover over extensive geographic areas such as the Mediterranean Basin requires processing hundreds of Sentinel-2 granule tiles across four seasons. The sheer volume of raw multi-band raster data (terabytes) easily causes network bottlenecks, disk exhaustion, race conditions between workers, and days of computing overhead.',
-        es: 'Clasificar la cobertura vegetal y usos del suelo en áreas tan extensas como la Cuenca Mediterránea exige procesar cientos de gránulos satelitales Sentinel-2 a lo largo de las cuatro estaciones. El volumen masivo de datos ráster multibanda (terabytes) provoca cuellos de botella en red, saturación de disco, condiciones de carrera entre nodos y días de cómputo acumulados.',
+        es: 'Clasificar la cobertura vegetal y usos del suelo en áreas tan extensas como la Cuenca del Mediterráneo exige procesar cientos de gránulos satelitales Sentinel-2 a lo largo de las cuatro estaciones. El volumen masivo de datos ráster multibanda (terabytes) provoca cuellos de botella en red, saturación de disco, condiciones de carrera entre nodos y días de cómputo acumulados.',
       },
       solution: {
         en: 'Designed a divide-and-conquer distributed architecture decoupling compute workers from storage. Workers coordinate dynamically via an atomic tile_claims collection in MongoDB with TTL-based crash recovery, download granules on demand, compute 11 multi-spectral and biophysical composite bands (NDVI, NDWI, SAVI, BSI), and stream intermediate products into MinIO/S3 object storage with automated chunked purge lifecycles.',
@@ -624,7 +487,7 @@ export const featuredProjects: Project[] = [
     },
     media: [
       {
-        type: 'image' as const,
+        type: 'image',
         src: '/images/landcoverpy/forests_example.jpg',
         alt: {
           en: 'LandCoverPy Iberian Peninsula Forest Classification Map',
@@ -640,36 +503,18 @@ export const featuredProjects: Project[] = [
         },
       },
     ],
-    featured: false,
   },
-
-  // ─── Msurgery ─────────────────────────────────────────────────────
-  {
-    id: 'msurgery-platform',
-    name: { en: 'mSurgery Platform', es: 'Plataforma mSurgery' },
-    description: {
-      en: 'Advanced telepresence platform for real-time surgical collaboration. Streams operations in HD and 3D, integrating mixed and virtual reality so remote professionals can visualize and participate in surgeries as if inside the operating room.',
-      es: 'Plataforma avanzada de telepresencia para colaboración quirúrgica en tiempo real. Transmite operaciones en alta definición y 3D, integrando realidad mixta y virtual para que profesionales remotos visualicen y participen en intervenciones como si estuvieran en el quirófano.',
-    },
-    shortDescription: {
-      en: 'Surgical Telepresence Platform',
-      es: 'Plataforma de Telepresencia Quirúrgica',
-    },
-    technologies: ['Svelte', 'TypeScript', 'WebRTC', '3D Streaming'],
-    tag: 'professional',
-    category: 'full-stack',
-    company: 'Msurgery',
-    link: 'https://msurgery.net/',
+  'msurgery-platform': {
     roleHighlight: {
       en: 'Developed platform features as a junior developer and represented the company in English-language presentations to international investors at Polo Digital, demonstrating the product and its capabilities.',
       es: 'Desarrollé funcionalidades de la plataforma como desarrollador junior y representé a la empresa en presentaciones en inglés para inversores internacionales en el Polo Digital, demostrando el producto y sus capacidades.',
     },
     media: [
       {
-        type: 'youtube' as const,
+        type: 'youtube',
         src: 'https://www.youtube.com/watch?v=qKQZmAaBIIc',
         title: { en: 'mSurgery — Surgical Telepresence Demo', es: 'mSurgery — Demo de Telepresencia Quirúrgica' },
-      }
+      },
     ],
     caseStudy: {
       challenge: {
@@ -685,23 +530,8 @@ export const featuredProjects: Project[] = [
         es: 'Implementé correcciones visuales menores en la interfaz. De manera crucial, actué como representante técnico, realizando charlas en inglés, explicando el uso de la plataforma y guiando a usuarios internacionales en pruebas de primera mano.',
       },
     },
-    featured: false,
   },
-  {
-    id: 'smotts',
-    name: { en: 'SMOTTS Sleep Diagnostics', es: 'SMOTTS Diagnóstico del Sueño' },
-    description: {
-      en: 'Medical device project for the portable, intelligent diagnosis and treatment of REM Sleep Behavior Disorder (RBD). Captures biometric signals and processes them to detect anomalous patterns during REM phases.',
-      es: 'Proyecto de dispositivo médico para el diagnóstico y tratamiento portátil e inteligente del Trastorno de Conducta de Sueño REM (TCSREM). Captura señales biométricas y las procesa para detectar patrones anómalos durante fases REM.',
-    },
-    shortDescription: {
-      en: 'REM Sleep Disorder Diagnostics',
-      es: 'Diagnóstico del Trastorno de Sueño REM',
-    },
-    technologies: ['Svelte', 'TypeScript', 'D3.js', 'Data Processing'],
-    tag: 'professional',
-    category: 'use-case',
-    company: 'Msurgery',
+  'smotts': {
     roleHighlight: {
       en: 'Built improved data visualizers for biomedical signal analysis and implemented data processing pipelines to support the diagnostic workflow.',
       es: 'Construí visualizadores de datos mejorados para el análisis de señales biomédicas e implementé pipelines de procesamiento de datos para soportar el flujo de diagnóstico.',
@@ -718,25 +548,10 @@ export const featuredProjects: Project[] = [
       contribution: {
         en: 'Once the biometric data is received from the device, I handle all the preprocessing logic and facilitate its visualization within a dedicated application for doctors.',
         es: 'Una vez se reciben los datos, me encargo de hacer todo el preprocesamiento y facilitar la visualización en una aplicación interactiva para médicos.',
-      }
+      },
     },
-    featured: false,
   },
-  {
-    id: 'digital-twins',
-    name: { en: '3D Digital Twins', es: 'Gemelos Digitales 3D' },
-    description: {
-      en: 'Medical platform housing a database of 3D-scanned organs for research and surgical planning. Provides interactive visualization and exploration of anatomical digital twins.',
-      es: 'Plataforma médica con una base de datos de órganos escaneados en 3D para investigación y planificación quirúrgica. Proporciona visualización interactiva y exploración de gemelos digitales anatómicos.',
-    },
-    shortDescription: {
-      en: '3D Organ Digital Twins',
-      es: 'Gemelos Digitales de Órganos 3D',
-    },
-    technologies: ['Svelte 5', 'TypeScript', '3D Rendering', 'Migration'],
-    tag: 'professional',
-    category: 'full-stack',
-    company: 'Msurgery',
+  'digital-twins': {
     roleHighlight: {
       en: 'Led the structural migration from Svelte 4 to Svelte 5 (runes, snippets, new reactivity model) while delivering feature improvements and maintenance tasks.',
       es: 'Lideré la migración estructural de Svelte 4 a Svelte 5 (runes, snippets, nuevo modelo de reactividad) mientras entregaba mejoras de funcionalidades y tareas de mantenimiento.',
@@ -755,37 +570,8 @@ export const featuredProjects: Project[] = [
         es: 'Ejecuté una migración estructural completa de todo el proyecto de Svelte 4 a Svelte 5. Actualicé los modelos de reactividad y componentes base para garantizar que la plataforma de gemelos digitales 3D mantuviera un alto rendimiento y robustez.',
       },
     },
-    featured: false,
   },
-
-  // ─── Personal Projects ─────────────────────────────────────────────
-  {
-    id: 'edgecardio-lora',
-    name: {
-      en: 'EdgeCardio-LoRA: Efficient Edge AI for ECG Diagnostics',
-      es: 'EdgeCardio-LoRA: IA en el Borde para Diagnóstico de ECG',
-    },
-    description: {
-      en: 'An Edge AI framework for real-time arrhythmia diagnosis from ECG signals. Combines 1D-CNN feature extraction with LoRA parameter-efficient adaptation (< 100 KB), weight fusion, and INT8 dynamic quantization for sub-millisecond on-device inference.',
-      es: 'Framework de IA en el Borde para diagnóstico de arritmias en tiempo real a partir de electrocardiogramas. Combina 1D-CNN con adaptación ligera LoRA (< 100 KB), fusión de pesos y cuantización dinámica INT8 para inferencia sub-milisegundo en dispositivo.',
-    },
-    shortDescription: {
-      en: 'Edge AI ECG Diagnosis & LoRA Personalization',
-      es: 'IA Edge para ECG y Personalización con LoRA',
-    },
-    technologies: [
-      'PyTorch 2.2+',
-      'PEFT (LoRA)',
-      'ONNX Runtime INT8',
-      'FastAPI',
-      'DVC',
-      'MLflow',
-      'Docker',
-      'Python',
-    ],
-    tag: 'personal',
-    category: 'data-science',
-    github: 'https://github.com/Diegodepab/EdgeCardio-LoRA',
+  'edgecardio-lora': {
     awardBadge: {
       en: 'Sub-millisecond Latency (< 1 ms) · LoRA Adapter < 100 KB · AAMI EC57 Compliant',
       es: 'Latencia Sub-milisegundo (< 1 ms) · Adaptador LoRA < 100 KB · Estándar AAMI EC57',
@@ -830,34 +616,8 @@ export const featuredProjects: Project[] = [
         es: 'Implementé el pipeline completo desde versionado con DVC y tracking en MLflow hasta filtrado causal, diseño 1D-CNN, fine-tuning LoRA, cuantización INT8 y microservicio FastAPI contenerizado con health probes.',
       },
     },
-    featured: true,
   },
-  {
-    id: 'replica-hotel',
-    name: {
-      en: 'Hotel Replica: Post-Collapse Social Deduction Sim',
-      es: 'Hotel Replica: Simulación y Deducción Social Post-Colapso',
-    },
-    description: {
-      en: 'A 2D hotel management and social deduction game built in Godot 4 using 100% C# (.NET). Players manage a post-collapse refuge, screening daily visitors to identify and filter out deadly "Replicas" disguised as humans.',
-      es: 'Videojuego 2D de gestión hotelera y deducción social desarrollado en Godot 4 con 100% C# (.NET). Administras un hotel post-colapso, examinando a los visitantes para identificar y detener a "Réplicas" infiltradas.',
-    },
-    shortDescription: {
-      en: 'Post-Collapse Social Deduction & Hotel Sim',
-      es: 'Simulador y Deducción Social Post-Colapso',
-    },
-    technologies: [
-      'Godot 4',
-      'C# (.NET)',
-      'Event-Driven Architecture',
-      'Interface Decoupling',
-      'State Machines',
-      'Data-Driven Design',
-      'JSON Persistence',
-    ],
-    tag: 'personal',
-    category: 'game-dev',
-    github: 'https://github.com/Diegodepab/replica-hotel',
+  'replica-hotel': {
     awardBadge: {
       en: '100% C# (.NET) Architecture · 21 Integrated Minigames · Modular Simulation',
       es: 'Arquitectura 100% C# (.NET) · 21 Minijuegos Integrados · Simulación Modular',
@@ -902,6 +662,11 @@ export const featuredProjects: Project[] = [
         es: 'Implementé el ciclo principal de juego, la mecánica de inspección de huéspedes, análisis de rasgos, generador procedural de personajes, serialización de partidas y el casino modular de 21 minijuegos con sistema de desbloqueos.',
       },
     },
-    featured: true,
   },
-];
+};
+
+/** Full project catalog composed from lightweight summaries + heavy case-study details */
+export const featuredProjects: Project[] = projectSummaries.map((summary) => ({
+  ...summary,
+  ...PROJECT_DETAILS[summary.id],
+}));

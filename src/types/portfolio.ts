@@ -49,8 +49,8 @@ export interface ProjectStat {
   subtext?: I18nString;
 }
 
-/** A project developed within a job or independently */
-export interface Project {
+/** Lightweight summary fields needed on the home page, navigation, chat, and project catalog */
+export interface ProjectSummary {
   id: string;
   name: I18nString;
   description: I18nString;
@@ -63,6 +63,15 @@ export interface Project {
   github?: string;
   image?: string;
   imageFit?: 'cover' | 'contain';
+  previewImage?: {
+    src: string;
+    alt?: I18nString;
+  };
+  featured?: boolean;
+}
+
+/** A project developed within a job or independently */
+export interface Project extends ProjectSummary {
   media?: ProjectMediaItem[];
   roleHighlight?: I18nString;
   repositoryNotice?: I18nString;
@@ -77,7 +86,6 @@ export interface Project {
     contribution: I18nString;
     evolution?: I18nString;
   };
-  featured?: boolean;
 }
 
 /** A single work experience entry with nested projects */
