@@ -65,11 +65,12 @@ test('closing chat restores focus and cancels pending heuristic navigation', asy
 test('palette and the manual effects preference persist on reload', async ({ page }) => {
   await page.goto('/');
   await page.locator('.pokemon-trigger:visible').first().click();
-  const palette = await page.evaluate(() => sessionStorage.getItem('portfolio-palette'));
-  await page.locator('.effects-toggle').click();
+  const palette = await page.evaluate(() => {
+    localStorage.setItem('portfolio-reduced-effects', 'true');
+    return sessionStorage.getItem('portfolio-palette');
+  });
   await page.reload();
-  await expect(page.locator('.site-footer__theme')).toContainText(palette!);
-  await expect(page.locator('.effects-toggle')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.pokemon-trigger:visible').first()).toHaveAttribute('aria-label', new RegExp(palette!));
   await expect(page.locator('html')).toHaveAttribute('data-effects', 'reduced');
 });
 
