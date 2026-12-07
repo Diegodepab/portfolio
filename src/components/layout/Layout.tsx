@@ -7,13 +7,11 @@ import './Layout.css';
 
 interface LayoutProps {
   children: React.ReactNode;
-  themeName: string;
   pokemon: Palette;
   onPokemonChange: () => void;
-  onPokemonSelect?: (name: string) => void;
 }
 
-export const Layout: React.FC<LayoutProps> = ({ children, themeName, pokemon, onPokemonChange, onPokemonSelect }) => {
+export const Layout: React.FC<LayoutProps> = ({ children, pokemon, onPokemonChange }) => {
   return (
     <div className="site-shell">
       <Nav pokemon={pokemon} onPokemonChange={onPokemonChange} />
@@ -25,11 +23,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, themeName, pokemon, on
         </div>
       </div>
 
-      <Footer
-        themeName={themeName}
-        onPokemonSelect={onPokemonSelect}
-        onPokemonRandom={onPokemonChange}
-      />
+      <Footer />
     </div>
   );
 };

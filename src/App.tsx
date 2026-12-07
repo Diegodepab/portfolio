@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, useCallback } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
@@ -177,27 +177,13 @@ function MainApp({ routeOverrides }: { routeOverrides?: RouteOverrides } = {}) {
     });
   };
 
-  const selectPokemon = useCallback((name: string) => {
-    const found = pokePalettes.find((palette) => palette.name === name);
-    if (found) {
-      setCurrentPalette(found);
-      try {
-        sessionStorage.setItem('portfolio-palette', found.name);
-      } catch {
-        /* Optional persistence */
-      }
-    }
-  }, []);
-
   return (
         <TourProvider>
         <SiteMetadata />
         <ScrollHandler />
         <Layout
-          themeName={currentPalette.name}
           pokemon={currentPalette}
           onPokemonChange={changePokemon}
-          onPokemonSelect={selectPokemon}
         >
           <ErrorBoundary><Suspense fallback={<div className="route-loading" role="status" aria-live="polite">Loading…</div>}>
             <Routes>
